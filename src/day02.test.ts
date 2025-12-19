@@ -22,9 +22,10 @@ function part1(data: number[][]) {
   0);
 }
 
-function part2(data: any) {
-  let answer = 0;
-  return answer;
+function part2(data: number[][]) {
+  return data.reduce((result, gift) => 
+    result + gift[0]! * 2 + gift[1]! * 2 + gift[0]! * gift[1]! * gift[2]!,
+  0);
 }
 
 describe(`${day}`, async () => {
@@ -40,13 +41,13 @@ describe(`${day}`, async () => {
       expect(result).toEqual(1586300);
     });
 
-  // it("should solve part 2 (example 1)", () => {
-  //   const result = part2(parseInput(example1));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2 (example 1)", () => {
+    const result = part2(parseInput(example1));
+    expect(result).toEqual(48);
+  });
 
-  // it("should solve part 2", () => {
-  //   const result = part2(parseInput(input));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2", () => {
+    const result = part2(parseInput(input));
+    expect(result).toEqual(3737498);
+  });
 });
