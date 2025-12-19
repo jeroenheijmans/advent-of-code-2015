@@ -24,7 +24,7 @@ It is [open source](https://github.com/jeroenheijmans/advent-of-code-charts)  to
 
 Here's direct links to every year's solutions I have so far:
 
-- [Advent of Code 2015 solutions](https://github.com/jeroenheijmans/advent-of-code-2015), in JavaScript
+- [Advent of Code 2015 solutions](https://github.com/jeroenheijmans/advent-of-code-2015), in TypeScript
 - Advent of Code 2016 solutions: not available yet!
 - [Advent of Code 2017 solutions](https://github.com/jeroenheijmans/advent-of-code-2017), in JavaScript
 - [Advent of Code 2018 solutions](https://github.com/jeroenheijmans/advent-of-code-2018), in C#
