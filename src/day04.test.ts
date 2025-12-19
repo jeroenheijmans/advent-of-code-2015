@@ -7,19 +7,13 @@ const examples = [
   { example: 'pqrstuv', answer: 1048970 },
 ];
 
-function parseInput(input: string) {
-  return input.trim();
-}
-
 function solve(data: string, length = 5) {
   const expected = "0".repeat(length);
   const hasher = new Bun.CryptoHasher("md5");
   let i = 0;
-  while (i++ < 1e9) {
-    const input = `${data}${i}`;
-    hasher.update(input);
-    const output = hasher.digest("hex");
-    if (output.substring(0, length) === expected) return i;
+  while (true) {
+    hasher.update(data + (++i));
+    if (hasher.digest("hex").startsWith(expected)) return i;
   }
 }
 
@@ -28,18 +22,18 @@ describe(`${day}`, async () => {
 
   examples.forEach(({ example, answer }) => {
     it(`should solve part 1 (example ${example})`, () => {
-      const result = solve(parseInput(example));
+      const result = solve(example);
       expect(result).toEqual(answer);
     });
   });
 
   it("should solve part 1", () => {
-    const result = solve(parseInput(input));
+    const result = solve(input);
     expect(result).toEqual(254575);
   });
 
   it("should solve part 2", () => {
-    const result = solve(parseInput(input), 6);
+    const result = solve(input, 6);
     expect(result).toEqual(1038736);
   });
 });
