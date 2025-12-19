@@ -18,35 +18,34 @@ const dirs = {
 function part1(data: string) {
   const visited = new Set<string>();
   let x = 0, y = 0;
-  (data.split("") as (keyof typeof dirs)[]).forEach((char) => {
+  
+  for (let i = 0; i < data.length; i++) {
+    const char = data[i] as keyof typeof dirs;
     x += dirs[char].dx;
     y += dirs[char].dy;
     const key = `${x};${y}`;
     visited.add(key);
-  });
+  };
+
   return visited.size;
 }
 
 function part2(data: string) {
-  const visited = new Set<string>();
-  let x1 = 0, y1 = 0;
-  let x2 = 0, y2 = 0;
-  visited.add("0;0");
+  const visited = new Set<string>(["0;0"]);
+  let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+
   for (let i = 0; i < data.length; i++) {
     const char1 = data[i] as keyof typeof dirs;
     x1 += dirs[char1].dx;
     y1 += dirs[char1].dy;
-    const key1 = `${x1};${y1}`;
-    visited.add(key1);
+    visited.add(`${x1};${y1}`);
 
-    i++;
-
-    const char2 = data[i] as keyof typeof dirs;
+    const char2 = data[++i] as keyof typeof dirs;
     x2 += dirs[char2].dx;
     y2 += dirs[char2].dy;
-    const key2 = `${x2};${y2}`;
-    visited.add(key2);
+    visited.add(`${x2};${y2}`);
   };
+
   return visited.size;
 }
 
@@ -70,6 +69,6 @@ describe(`${day}`, async () => {
 
   it("should solve part 2", () => {
     const result = part2(parseInput(input));
-    expect(result).toEqual(-1);
+    expect(result).toEqual(2639);
   });
 });
