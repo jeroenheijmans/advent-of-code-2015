@@ -18,9 +18,13 @@ function part1(data: string) {
   return (data.match(/\(/g) || []).length - (data.match(/\)/g) || []).length;
 }
 
-function part2(data: any) {
-  let answer = 0;
-  return answer;
+function part2(data: string) {
+  let level = 0;
+  for (let i = 0; i < data.length; i++) {
+    if (data[i] === "(") level++;
+    else level --;
+    if (level === -1) return i + 1;
+  }
 }
 
 describe(`${day}`, async () => {
@@ -38,13 +42,18 @@ describe(`${day}`, async () => {
     expect(result).toEqual(232);
   });
 
-  // it("should solve part 2 (example 1)", () => {
-  //   const result = part2(parseInput(example1));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2 (example 1)", () => {
+    const result = part2(")");
+    expect(result).toEqual(1);
+  });
 
-  // it("should solve part 2", () => {
-  //   const result = part2(parseInput(input));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2 (example 1)", () => {
+    const result = part2("()())");
+    expect(result).toEqual(5);
+  });
+
+  it("should solve part 2", () => {
+    const result = part2(parseInput(input));
+    expect(result).toEqual(1783);
+  });
 });
