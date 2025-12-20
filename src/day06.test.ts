@@ -30,9 +30,19 @@ function part1(data: { variant: string, from: [number, number], to: [number, num
   return lights.size;
 }
 
-function part2(data: any) {
-  let answer = 0;
-  return answer;
+function part2(data: { variant: string, from: [number, number], to: [number, number] }[]) {
+  let lights = {} as Record<string, number>;
+  data.forEach(({variant, from, to}) => {
+    for (let x = from[0]; x <= to[0]; x++) {
+      for (let y = from[1]; y <= to[1]; y++) {
+        const key = `${x};${y}`;
+        if (variant === "turn on") lights[key] = (lights[key] || 0) + 1;
+        else if (variant === "turn off") lights[key] = Math.max(0, (lights[key] || 0) -1);
+        else lights[key] = (lights[key] || 0) + 2;
+      }
+    }
+  });
+  return Object.keys(lights).reduce((acc, next) => acc + lights[next]!, 0 as number);
 }
 
 describe(`${day}`, async () => {
@@ -43,8 +53,8 @@ describe(`${day}`, async () => {
     expect(result).toEqual(569999);
   });
 
-  // it("should solve part 2", () => {
-  //   const result = part2(parseInput(input));
-  //   expect(result).toEqual(-1);
-  // });
+  it("should solve part 2", () => {
+    const result = part2(parseInput(input));
+    expect(result).toEqual(17836115);
+  });
 });
